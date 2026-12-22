@@ -1194,6 +1194,15 @@ export class TOACoin extends ICryptocurrency {
         }
     };
 }
+export class Triangles extends ICryptocurrency {
+    // Cryptographic Triangles, prefixes of github.com/SamiAhmed7777/triangles_v5 (src/base58.h)
+    static NETWORKS = {
+        mainnet: {
+            wifPrefix: 0xc1,
+            addressPrefix: 0x41
+        }
+    };
+}
 export class TWINS extends ICryptocurrency {
     static NETWORKS = {
         mainnet: {
@@ -1497,6 +1506,7 @@ export const CRYPTOCURRENCIES = {
     Syscoin,
     ThoughtAI,
     TOACoin,
+    Triangles,
     TWINS,
     UltimateSecureCash,
     Unobtanium,

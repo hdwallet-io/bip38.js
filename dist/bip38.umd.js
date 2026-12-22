@@ -7,7 +7,7 @@ const __$G = (typeof globalThis !== 'undefined' ? globalThis: typeof window !== 
 
     // SPDX-License-Identifier: MIT
     const __name__ = 'bip38';
-    const __version__ = '1.0.1-beta.0';
+    const __version__ = '1.1.0';
     const __license__ = 'MIT';
     const __author__ = 'Meheret Tesfaye Batu';
     const __email__ = 'meherett.batu@gmail.com';
@@ -1305,6 +1305,15 @@ const __$G = (typeof globalThis !== 'undefined' ? globalThis: typeof window !== 
             }
         };
     }
+    class Triangles extends ICryptocurrency {
+        // Cryptographic Triangles, prefixes of github.com/SamiAhmed7777/triangles_v5 (src/base58.h)
+        static NETWORKS = {
+            mainnet: {
+                wifPrefix: 0xc1,
+                addressPrefix: 0x41
+            }
+        };
+    }
     class TWINS extends ICryptocurrency {
         static NETWORKS = {
             mainnet: {
@@ -1608,6 +1617,7 @@ const __$G = (typeof globalThis !== 'undefined' ? globalThis: typeof window !== 
         Syscoin,
         ThoughtAI,
         TOACoin,
+        Triangles,
         TWINS,
         UltimateSecureCash,
         Unobtanium,
@@ -1769,6 +1779,7 @@ const __$G = (typeof globalThis !== 'undefined' ? globalThis: typeof window !== 
         Syscoin: Syscoin,
         ThoughtAI: ThoughtAI,
         TOACoin: TOACoin,
+        Triangles: Triangles,
         TWINS: TWINS,
         UltimateSecureCash: UltimateSecureCash,
         Unobtanium: Unobtanium,

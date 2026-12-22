@@ -3,8 +3,8 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.eGulden = exports.EDRCoin = exports.Ecoin = exports.Dogecoin = exports.Divi = exports.Digitalcoin = exports.DigiByte = exports.Diamond = exports.Denarius = exports.Defcoin = exports.DeepOnion = exports.Dash = exports.Crave = exports.CranePay = exports.CPUChain = exports.Compcoin = exports.ClubCoin = exports.Clams = exports.Cannacoin = exports.CanadaeCoin = exports.BritCoin = exports.Bolivarcoin = exports.BlockStamp = exports.Blocknode = exports.Blackcoin = exports.BitSend = exports.Bitcore = exports.BitcoinZ = exports.BitcoinSV = exports.BitcoinPrivate = exports.BitcoinPlus = exports.BitcoinGreen = exports.BitcoinGold = exports.BitcoinAtom = exports.Bitcoin = exports.BitCloud = exports.Bismuth = exports.BelaCoin = exports.BeetleCoin = exports.Bata = exports.Axe = exports.Avian = exports.Auroracoin = exports.Asiacoin = exports.Aryacoin = exports.Artax = exports.Argoneum = exports.Anon = exports.Adcoin = exports.ICryptocurrency = void 0;
 exports.NewYorkCoin = exports.Neurocoin = exports.Neoscoin = exports.Neblio = exports.Navcoin = exports.Namecoin = exports.Myriadcoin = exports.Monk = exports.Monacoin = exports.Minexcoin = exports.Megacoin = exports.Mazacoin = exports.Lynx = exports.Lkrcoin = exports.LitecoinZ = exports.LitecoinCash = exports.Litecoin = exports.Linx = exports.LBRYCredits = exports.Landcoin = exports.Komodo = exports.Kobocoin = exports.Jumbucks = exports.IXCoin = exports.InternetOfPeople = exports.InsaneCoin = exports.Hush = exports.Horizen = exports.Hempcoin = exports.Helleniccoin = exports.Gulden = exports.GroestlCoin = exports.Gridcoin = exports.GoByte = exports.GCRCoin = exports.GameCredits = exports.FujiCoin = exports.Foxdcoin = exports.Flux = exports.Flashcoin = exports.FIX = exports.Firstcoin = exports.Firo = exports.Feathercoin = exports.ExclusiveCoin = exports.Evrmore = exports.EuropeCoin = exports.Energi = exports.Elastos = exports.Einsteinium = void 0;
-exports.Whitecoin = exports.Wagerr = exports.VirtualCash = exports.Voxels = exports.Vivo = exports.Viacoin = exports.Vertcoin = exports.Verge = exports.Vcash = exports.Unobtanium = exports.UltimateSecureCash = exports.TWINS = exports.TOACoin = exports.ThoughtAI = exports.Syscoin = exports.Sugarchain = exports.Stratis = exports.Stash = exports.Solarcoin = exports.Smileycoin = exports.Slimcoin = exports.ShadowCash = exports.Scribe = exports.Saluscoin = exports.Safecoin = exports.Rubycoin = exports.RSK = exports.Ritocoin = exports.Ripple = exports.Reddcoin = exports.Ravencoin = exports.Rapids = exports.Qtum = exports.Putincoin = exports.ProjectCoin = exports.Potcoin = exports.PoSWCoin = exports.Pivx = exports.Pinkcoin = exports.Phore = exports.Pesobit = exports.Peercoin = exports.Particl = exports.Onix = exports.Omni = exports.OKCash = exports.NuShares = exports.NuBits = exports.Novacoin = exports.NIX = void 0;
-exports.CRYPTOCURRENCIES = exports.ZooBC = exports.Zetacoin = exports.ZClassic = exports.Zcash = exports.Ycash = exports.XUEZ = exports.Wincoin = void 0;
+exports.Wagerr = exports.VirtualCash = exports.Voxels = exports.Vivo = exports.Viacoin = exports.Vertcoin = exports.Verge = exports.Vcash = exports.Unobtanium = exports.UltimateSecureCash = exports.TWINS = exports.Triangles = exports.TOACoin = exports.ThoughtAI = exports.Syscoin = exports.Sugarchain = exports.Stratis = exports.Stash = exports.Solarcoin = exports.Smileycoin = exports.Slimcoin = exports.ShadowCash = exports.Scribe = exports.Saluscoin = exports.Safecoin = exports.Rubycoin = exports.RSK = exports.Ritocoin = exports.Ripple = exports.Reddcoin = exports.Ravencoin = exports.Rapids = exports.Qtum = exports.Putincoin = exports.ProjectCoin = exports.Potcoin = exports.PoSWCoin = exports.Pivx = exports.Pinkcoin = exports.Phore = exports.Pesobit = exports.Peercoin = exports.Particl = exports.Onix = exports.Omni = exports.OKCash = exports.NuShares = exports.NuBits = exports.Novacoin = exports.NIX = void 0;
+exports.CRYPTOCURRENCIES = exports.ZooBC = exports.Zetacoin = exports.ZClassic = exports.Zcash = exports.Ycash = exports.XUEZ = exports.Wincoin = exports.Whitecoin = void 0;
 /** The base of every cryptocurrency: its networks, and the Base58 alphabet when it has its own. */
 class ICryptocurrency {
     static NETWORKS;
@@ -1338,6 +1338,16 @@ class TOACoin extends ICryptocurrency {
     };
 }
 exports.TOACoin = TOACoin;
+class Triangles extends ICryptocurrency {
+    // Cryptographic Triangles, prefixes of github.com/SamiAhmed7777/triangles_v5 (src/base58.h)
+    static NETWORKS = {
+        mainnet: {
+            wifPrefix: 0xc1,
+            addressPrefix: 0x41
+        }
+    };
+}
+exports.Triangles = Triangles;
 class TWINS extends ICryptocurrency {
     static NETWORKS = {
         mainnet: {
@@ -1660,6 +1670,7 @@ exports.CRYPTOCURRENCIES = {
     Syscoin,
     ThoughtAI,
     TOACoin,
+    Triangles,
     TWINS,
     UltimateSecureCash,
     Unobtanium,

@@ -1204,6 +1204,14 @@ export declare class TOACoin extends ICryptocurrency {
         };
     };
 }
+export declare class Triangles extends ICryptocurrency {
+    static NETWORKS: {
+        mainnet: {
+            wifPrefix: number;
+            addressPrefix: number;
+        };
+    };
+}
 export declare class TWINS extends ICryptocurrency {
     static NETWORKS: {
         mainnet: {

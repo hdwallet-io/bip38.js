@@ -1,6 +1,6 @@
 {
   "name": "@hdwallet/bip38",
-  "version": "1.0.1-beta.0",
+  "version": "1.1.0",
   "description": "A TypeScript library for the implementation of Bitcoin Improvement Proposal - 0038 / (BIP38) protocol.",
   "author": "Meheret Tesfaye Batu",
   "email": "meherett.batu@gmail.com",
