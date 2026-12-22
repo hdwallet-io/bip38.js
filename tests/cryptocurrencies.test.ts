@@ -4,9 +4,9 @@ import { BIP38 } from '../src';
 import { Bismuth, Bitcoin, CRYPTOCURRENCIES, ICryptocurrency, Ripple } from '../src/cryptocurrencies';
 
 describe('cryptocurrencies', () => {
-  it('has the 156 cryptocurrencies of python-bip38, each with networks and prefixes', () => {
+  it('has the 157 cryptocurrencies of python-bip38, each with networks and prefixes', () => {
     const classes = Object.values(CRYPTOCURRENCIES);
-    expect(classes).toHaveLength(156);
+    expect(classes).toHaveLength(157);
     for (const cryptocurrency of classes) {
       expect(cryptocurrency.prototype).toBeInstanceOf(ICryptocurrency);
       const networks = Object.entries(cryptocurrency.NETWORKS);

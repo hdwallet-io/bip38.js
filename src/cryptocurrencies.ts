@@ -1484,6 +1484,16 @@ export class TOACoin extends ICryptocurrency {
   };
 }
 
+export class Triangles extends ICryptocurrency {
+
+  static NETWORKS = {
+    mainnet: {
+      wifPrefix: 0xc1,
+      addressPrefix: 0x41
+    }
+  };
+}
+
 export class TWINS extends ICryptocurrency {
 
   static NETWORKS = {
@@ -1825,6 +1835,7 @@ export const CRYPTOCURRENCIES: Record<string, typeof ICryptocurrency> = {
   Syscoin,
   ThoughtAI,
   TOACoin,
+  Triangles,
   TWINS,
   UltimateSecureCash,
   Unobtanium,
