@@ -432,7 +432,6 @@ Errors are subclasses of `BIP38Error`: `PassphraseError` (wrong passphrase, inva
 We welcome pull requests. To get started, just fork this repository, clone it locally, and run:
 
 ```sh
-npm ci
 npm run build
 ```
 
