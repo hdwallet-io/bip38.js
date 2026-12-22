@@ -1,6 +1,8 @@
 # Changelog
 
-## [Unreleased](https://github.com/hdwallet-io/bip38.js/tree/master)
+## [1.0.1-beta.0](https://github.com/hdwallet-io/bip38.js/tree/1.0.1-beta.0) (2026-12-23)
+
+[Full Changelog](https://github.com/hdwallet-io/bip38.js/compare/1.0.0...1.0.1-beta.0)
 
 **New Additions:**
 
@@ -9,7 +11,10 @@
 
 **Enhancements:**
 
-- Update: README like python-bip38, with Node.js & browser installation and a documentation badge. [@meherett](https://github.com/meherett)
+- Update: README like python-bip38, with Node.js & browser installation and documentation, Node.js version & coverage badges. [@meherett](https://github.com/meherett)
+- Update: `engines` of the package, Node.js 22 or newer, the versions tested in CI (22, 24 & 26). [@meherett](https://github.com/meherett)
+- Update: the tests run on every push to master too, sending the coverage to Coveralls. [@meherett](https://github.com/meherett)
+- Update: pre-releases (alpha, beta, rc) are published to npm under the `next` tag, so `npm install @hdwallet/bip38` keeps the stable version. [@meherett](https://github.com/meherett)
 - Change: move `@hdwallet/bip38` from the [hdwallet.js](https://github.com/hdwallet-io/hdwallet.js) repository into its own repository, with its own version, tests, releases and documentation; its history is kept. [@meherett](https://github.com/meherett)
 - Drop: the "still under development and not ready for production use" note from the README, as 1.0.0 is stable. [@meherett](https://github.com/meherett)
 
