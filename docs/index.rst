@@ -27,22 +27,54 @@ Bitcoin Improvement Proposal - 0038 / BIP38
 
 A TypeScript library for the implementation of Bitcoin Improvement Proposal - 0038 / (BIP38) protocol.
 This library supports both `No EC-multiply <https://github.com/bitcoin/bips/blob/master/bip-0038.mediawiki#encryption-when-ec-multiply-flag-is-not-used>`_ and `EC-multiply <https://github.com/bitcoin/bips/blob/master/bip-0038.mediawiki#encryption-when-ec-multiply-mode-is-used>`_ modes and is compatible with over 150+ cryptocurrencies.
-It's specifically tailored for Pay-to-PubKey-Hash (P2PKH) address types.
+It's specifically tailored for Pay-to-PubKey-Hash (P2PKH) address types. For more info see the `Passphrase-protected private key - BIP38 <https://en.bitcoin.it/wiki/BIP_0038>`_ spec.
 
-For more info see the `Passphrase-protected private key - BIP38 <https://en.bitcoin.it/wiki/BIP_0038>`_ spec.
+.. epigraph::
 
-It is a port of `python-bip38 <https://github.com/hdwallet-io/python-bip38>`_ (see its `documentation <https://bip38.readthedocs.io>`_): it passes the same test vectors, and keys made by either library decrypt in the other. Like python-bip38 it stands alone, with its own cryptocurrencies, secp256k1 keys, P2PKH addresses, Base58 and WIF; it only depends on the `@noble <https://paulmillr.com/noble/>`_ cryptography libraries.
+    For Python support, explore `python-bip38 <https://github.com/hdwallet-io/python-bip38>`_, the original implementation of this library.
 
 Installing BIP38
 ================
 
-The easiest way to install ``@hdwallet/bip38`` is via npm:
+Pick the build that matches your environment.
+
+Node.js / Bundlers
+~~~~~~~~~~~~~~~~~~
+
+Full TypeScript typings included, works out-of-the-box with ts-node and standard bundlers.
 
 .. code-block:: bash
 
     npm install @hdwallet/bip38
 
-For the versions available, see the `tags on this repository <https://github.com/hdwallet-io/bip38.js/tags>`_.
+If you want to run the latest version of the code, you can install from the git:
+
+.. code-block:: bash
+
+    npm install github:hdwallet-io/bip38.js
+
+Browser (no build step)
+~~~~~~~~~~~~~~~~~~~~~~~
+
+The bundled library is available in the ``./dist/`` folder in this repo.
+
+**ESM**
+
+Modern module build, ``import …`` straight in the browser or any ESM-aware bundler.
+
+.. code-block:: html
+
+    <script type="module">
+      import { BIP38, cryptocurrencies } from './dist/bip38.min.js';
+    </script>
+
+**UMD**
+
+Standalone browser build, load via ``<script>`` and access as ``window.bip38``.
+
+.. code-block:: html
+
+    <script src="./dist/bip38.umd.min.js" type="text/javascript"></script>
 
 Quick Usage
 ===========
@@ -421,50 +453,14 @@ EC multiply:
 
 More examples, one for each mode, are in `examples <https://github.com/hdwallet-io/bip38.js/tree/master/examples>`_.
 
-Other cryptocurrencies and networks:
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Pass any cryptocurrency class of ``@hdwallet/bip38/cryptocurrencies`` and one of its networks, see :doc:`Supported Cryptocurrencies <cryptocurrencies>`:
-
-.. code-block:: typescript
-
-    import { Litecoin, Bismuth } from '@hdwallet/bip38/cryptocurrencies';
-
-    new BIP38(Litecoin, 'mainnet');
-    new BIP38(Bismuth, 'testnet');
-
-The cryptocurrency classes of `@hdwallet/core <https://www.npmjs.com/package/@hdwallet/core>`_ work too, for those that support BIP38, so a wallet built with ``@hdwallet/core`` can pass its own class (``@hdwallet/bip38`` still does not depend on it):
-
-.. code-block:: typescript
-
-    import { Bitcoin } from '@hdwallet/core/cryptocurrencies';
-
-    new BIP38(Bitcoin, 'mainnet');
-
-A class without BIP38 support, like ``Ethereum`` of ``@hdwallet/core``, or anything that is not a cryptocurrency class, throws a ``CryptocurrencyError``.
-
-Async methods and progress:
-~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-BIP38 runs scrypt with N=16384, r=8, p=8 on the passphrase, which takes about a second. ``intermediateCode``, ``encrypt``, ``confirmCode`` and ``decrypt`` take an ``onProgress`` callback with a value from 0 to 1:
-
-.. code-block:: typescript
-
-    await bip38.decrypt(encryptedWIF, passphrase, { onProgress: (progress: number) => console.log(`${Math.round(progress * 100)}%`) });
-
-In a browser, run them in a Web Worker to keep the page responsive while scrypt works. For scripts, each has a blocking variant with the same arguments: ``intermediateCodeSync``, ``encryptSync``, ``confirmCodeSync`` and ``decryptSync``. ``createNewEncryptedWIF`` needs no passphrase, so it is always synchronous.
-
-The methods are described in :doc:`BIP38 <bip38>`.
-
 Development
 ===========
 
-We welcome pull requests. To get started, just fork this repository, clone it locally, and run:
+To get started, just fork this repo, clone it locally, and run:
 
 .. code-block:: bash
 
-    npm ci
-    npm run build
+    npm install
 
 Testing
 =======
