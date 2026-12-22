@@ -14,8 +14,6 @@ It's specifically tailored for Pay-to-PubKey-Hash (P2PKH) address types. For mor
 
 > For Python support, explore [python-bip38](https://github.com/hdwallet-io/python-bip38), the original implementation of this library.
 
-> For Python support, explore [python-bip38](https://github.com/hdwallet-io/python-bip38), the original implementation of this library.
-
 ## Installation
 
 Pick the build that matches your environment.
