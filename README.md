@@ -4,6 +4,8 @@
 [![NPM Version](https://img.shields.io/npm/v/@hdwallet/bip38)](https://www.npmjs.com/package/@hdwallet/bip38)
 [![Documentation Status](https://readthedocs.org/projects/bip38js/badge/?version=latest)](https://bip38.readthedocs.io/projects/typescript)
 [![NPM License](https://img.shields.io/npm/l/%40hdwallet%2Fbip38?color=%23000000)](https://www.npmjs.com/package/@hdwallet/bip38)
+[![Node.js Version](https://img.shields.io/badge/node-22%20%7C%2024%20%7C%2026-blue)](https://www.npmjs.com/package/@hdwallet/bip38)
+[![Coverage Status](https://coveralls.io/repos/github/hdwallet-io/bip38.js/badge.svg?branch=master)](https://coveralls.io/github/hdwallet-io/bip38.js)
 [![NPM Downloads](https://img.shields.io/npm/d18m/%40hdwallet%2Fbip38)](https://www.npmjs.com/package/@hdwallet/bip38)
 
 A TypeScript library for the implementation of Bitcoin Improvement Proposal - 0038 / (BIP38) protocol.

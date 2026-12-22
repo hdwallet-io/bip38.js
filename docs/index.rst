@@ -2,7 +2,7 @@
 Bitcoin Improvement Proposal - 0038 / BIP38
 ===========================================
 
-|Build Status| |NPM Version| |Documentation Status| |NPM License| |NPM Downloads|
+|Build Status| |NPM Version| |Documentation Status| |NPM License| |Node.js Version| |Coverage Status| |NPM Downloads|
 
 .. |Build Status| image:: https://img.shields.io/github/actions/workflow/status/hdwallet-io/bip38.js/tests.yml
    :target: https://github.com/hdwallet-io/bip38.js/actions/workflows/tests.yml
@@ -15,6 +15,12 @@ Bitcoin Improvement Proposal - 0038 / BIP38
 
 .. |NPM License| image:: https://img.shields.io/npm/l/%40hdwallet%2Fbip38?color=%23000000
    :target: https://www.npmjs.com/package/@hdwallet/bip38
+
+.. |Node.js Version| image:: https://img.shields.io/badge/node-22%20%7C%2024%20%7C%2026-blue
+   :target: https://www.npmjs.com/package/@hdwallet/bip38
+
+.. |Coverage Status| image:: https://coveralls.io/repos/github/hdwallet-io/bip38.js/badge.svg?branch=master
+   :target: https://coveralls.io/github/hdwallet-io/bip38.js
 
 .. |NPM Downloads| image:: https://img.shields.io/npm/d18m/%40hdwallet%2Fbip38
    :target: https://www.npmjs.com/package/@hdwallet/bip38

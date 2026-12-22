@@ -66,14 +66,22 @@ jobs:
     - name: Publish to npm
       # Trusted Publishing authenticates with the GitHub OIDC token and adds provenance, no npm token is needed.
       # A version already on npm (e.g. published by hand) is skipped, so a re-run does not fail.
+      # Pre-releases (alpha, beta, rc) go out under the "next" tag, so `npm install @hdwallet/bip38` keeps the stable one.
       run: |
+        npm_tag="latest"
+        if echo "${GITHUB_REF_NAME}" | grep -q -- '-'; then npm_tag="next"; fi
         if npm view "@hdwallet/bip38@${GITHUB_REF_NAME}" version > /dev/null 2>&1; then
           echo "@hdwallet/bip38@${GITHUB_REF_NAME} is already on npm, skipped"
         else
-          npm publish --provenance --access public --tag latest
+          npm publish --provenance --access public --tag "${npm_tag}"
         fi
     - name: Create GitHub Release
       run: |
+        # A release that already exists (e.g. created by hand) is skipped, so a re-run does not fail
+        if gh release view "${GITHUB_REF_NAME}" > /dev/null 2>&1; then
+          echo "Release ${GITHUB_REF_NAME} already exists, skipped"
+          exit 0
+        fi
         # Pre-releases are marked as such, so they never become the "Latest" release
         prerelease=""
         if echo "${GITHUB_REF_NAME}" | grep -q -- '-'; then prerelease="--prerelease"; fi
