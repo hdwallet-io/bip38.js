@@ -34,11 +34,13 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.consts = exports.info = exports.PassphraseError = exports.WIFError = exports.Secp256k1Error = exports.NetworkError = exports.CryptocurrencyError = exports.BIP38Error = exports.BIP38 = void 0;
+exports.cryptocurrencies = exports.consts = exports.info = exports.PassphraseError = exports.WIFError = exports.Secp256k1Error = exports.NetworkError = exports.CryptocurrencyError = exports.BIP38Error = exports.BIP38 = void 0;
 const info = __importStar(require("./info.js"));
 exports.info = info;
 const consts = __importStar(require("./consts.js"));
 exports.consts = consts;
+const cryptocurrencies = __importStar(require("./cryptocurrencies.js"));
+exports.cryptocurrencies = cryptocurrencies;
 var bip38_js_1 = require("./bip38.js");
 Object.defineProperty(exports, "BIP38", { enumerable: true, get: function () { return bip38_js_1.BIP38; } });
 var exceptions_js_1 = require("./exceptions.js");

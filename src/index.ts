@@ -2,6 +2,7 @@
 
 import * as info from './info.js';
 import * as consts from './consts.js';
+import * as cryptocurrencies from './cryptocurrencies.js';
 
 export { BIP38 } from './bip38.js';
 export type { HDWalletCryptocurrency } from './bip38.js';
@@ -22,4 +23,4 @@ export type {
   DecryptOptions,
   DecryptResult
 } from './interfaces.js';
-export { info, consts };
+export { info, consts, cryptocurrencies };
