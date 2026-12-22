@@ -2,8 +2,14 @@
 
 ## [Unreleased](https://github.com/hdwallet-io/bip38.js/tree/master)
 
+**New Additions:**
+
+- Add: browser builds in `dist/`: ESM (`bip38.js`, `bip38.min.js`) and UMD (`bip38.umd.js`, `bip38.umd.min.js`, as `window.bip38`), tested in CI on every run. [@meherett](https://github.com/meherett)
+- Add: `cryptocurrencies` export of the package entry point, so the browser builds can reach the cryptocurrency classes. [@meherett](https://github.com/meherett)
+
 **Enhancements:**
 
+- Update: README like python-bip38, with Node.js & browser installation and a documentation badge. [@meherett](https://github.com/meherett)
 - Change: move `@hdwallet/bip38` from the [hdwallet.js](https://github.com/hdwallet-io/hdwallet.js) repository into its own repository, with its own version, tests, releases and documentation; its history is kept. [@meherett](https://github.com/meherett)
 - Drop: the "still under development and not ready for production use" note from the README, as 1.0.0 is stable. [@meherett](https://github.com/meherett)
 

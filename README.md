@@ -2,6 +2,7 @@
 
 [![Build Status](https://img.shields.io/github/actions/workflow/status/hdwallet-io/bip38.js/tests.yml)](https://github.com/hdwallet-io/bip38.js/actions/workflows/tests.yml)
 [![NPM Version](https://img.shields.io/npm/v/@hdwallet/bip38)](https://www.npmjs.com/package/@hdwallet/bip38)
+[![Documentation Status](https://readthedocs.org/projects/bip38js/badge/?version=latest)](https://bip38.readthedocs.io/projects/typescript)
 [![NPM License](https://img.shields.io/npm/l/%40hdwallet%2Fbip38?color=%23000000)](https://www.npmjs.com/package/@hdwallet/bip38)
 [![NPM Downloads](https://img.shields.io/npm/d18m/%40hdwallet%2Fbip38)](https://www.npmjs.com/package/@hdwallet/bip38)
 
@@ -11,14 +12,46 @@ It's specifically tailored for Pay-to-PubKey-Hash (P2PKH) address types.
 
 For more info see the [Passphrase-protected private key - BIP38](https://en.bitcoin.it/wiki/BIP_0038) spec.
 
-It is a port of [python-bip38](https://github.com/hdwallet-io/python-bip38): it passes the same test vectors, and keys made by either library decrypt in the other. Like python-bip38 it stands alone, with its own cryptocurrencies, secp256k1 keys, P2PKH addresses, Base58 and WIF; it only depends on the [@noble](https://paulmillr.com/noble/) cryptography libraries.
+> For Python support, explore [python-bip38](https://github.com/hdwallet-io/python-bip38), the original implementation of this library.
 
 ## Installation
 
-The easiest way to install `@hdwallet/bip38` is via npm:
+Pick the build that matches your environment.
 
-```sh
+### Node.js / Bundlers
+
+Full TypeScript typings included, works out-of-the-box with ts-node and standard bundlers.
+
+```shell
 npm install @hdwallet/bip38
+```
+
+If you want to run the latest version of the code, you can install from the git:
+
+```shell
+npm install github:hdwallet-io/bip38.js
+```
+
+### Browser (no build step)
+
+The bundled library is available in the `./dist/` folder in this repo.
+
+#### ESM
+
+Modern module build, `import …` straight in the browser or any ESM-aware bundler.
+
+```html
+<script type="module">
+  import { BIP38, cryptocurrencies } from './dist/bip38.min.js';
+</script>
+```
+
+#### UMD
+
+Standalone browser build, load via `<script>` and access as `window.bip38`.
+
+```html
+<script src="./dist/bip38.umd.min.js" type="text/javascript"></script>
 ```
 
 ## Quick Usage
@@ -383,56 +416,12 @@ BIP38 Decrypted: {
 ```
 </details>
 
-More examples, one for each mode, are in [examples](https://github.com/hdwallet-io/bip38.js/tree/master/examples).
-
-##### Other cryptocurrencies and networks:
-
-Pass any cryptocurrency class of `@hdwallet/bip38/cryptocurrencies` and one of its networks:
-
-```ts
-import { Litecoin, Bismuth } from '@hdwallet/bip38/cryptocurrencies';
-
-new BIP38(Litecoin, 'mainnet');
-new BIP38(Bismuth, 'testnet');
-```
-
-The cryptocurrency classes of [`@hdwallet/core`](https://www.npmjs.com/package/@hdwallet/core) work too, for those that support BIP38, so a wallet built with `@hdwallet/core` can pass its own class (`@hdwallet/bip38` still does not depend on it):
-
-```ts
-import { Bitcoin } from '@hdwallet/core/cryptocurrencies';
-
-new BIP38(Bitcoin, 'mainnet');
-```
-
-A class without BIP38 support, like `Ethereum` of `@hdwallet/core`, or anything that is not a cryptocurrency class, throws a `CryptocurrencyError`. The package also exports the rest of what BIP38 is built on, as python-bip38 does: `@hdwallet/bip38/secp256k1`, `@hdwallet/bip38/p2pkh-address`, `@hdwallet/bip38/wif`, `@hdwallet/bip38/crypto`, `@hdwallet/bip38/utils` and `@hdwallet/bip38/libs/base58`.
-
-## API
-
-| Method | Returns |
-|:--|:--|
-| `new BIP38(cryptocurrency, network = 'mainnet')` | |
-| `BIP38.intermediateCode(passphrase, { lot, sequence, ownerSalt })` | `Promise<string>` |
-| `bip38.encrypt(wif, passphrase, { network })` | `Promise<string>` |
-| `bip38.createNewEncryptedWIF(intermediateCode, wifType = 'wif', { seed, network })` | `{ encryptedWIF, confirmationCode, publicKey, seed, publicKeyType, address }` |
-| `bip38.confirmCode(passphrase, confirmationCode, { network, detail })` | `Promise<string>`, or the full result with `detail: true` |
-| `bip38.decrypt(encryptedWIF, passphrase, { network, detail })` | `Promise<string>`, or the full result with `detail: true` |
-
-BIP38 runs scrypt with N=16384, r=8, p=8 on the passphrase, which takes about a second. `intermediateCode`, `encrypt`, `confirmCode` and `decrypt` take an `onProgress` callback with a value from 0 to 1:
-
-```ts
-await bip38.decrypt(encryptedWIF, passphrase, { onProgress: (progress: number) => console.log(`${Math.round(progress * 100)}%`) });
-```
-
-In a browser, run them in a Web Worker to keep the page responsive while scrypt works. For scripts, each has a blocking variant with the same arguments: `intermediateCodeSync`, `encryptSync`, `confirmCodeSync` and `decryptSync`. `createNewEncryptedWIF` needs no passphrase, so it is always synchronous.
-
-Errors are subclasses of `BIP38Error`: `PassphraseError` (wrong passphrase, invalid intermediate code), `WIFError`, `NetworkError` and `CryptocurrencyError`. Check them with `instanceof`.
-
 ## Development
 
-We welcome pull requests. To get started, just fork this repository, clone it locally, and run:
+To get started, just fork this repo, clone it locally, and run:
 
 ```sh
-npm run build
+npm install
 ```
 
 ## Testing
