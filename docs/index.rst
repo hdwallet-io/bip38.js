@@ -4,8 +4,8 @@ Bitcoin Improvement Proposal - 0038 / BIP38
 
 |Build Status| |NPM Version| |NPM License| |NPM Downloads|
 
-.. |Build Status| image:: https://img.shields.io/github/actions/workflow/status/hdwallet-io/hdwallet.js/tests.yml
-   :target: https://github.com/hdwallet-io/hdwallet.js/actions/workflows/tests.yml
+.. |Build Status| image:: https://img.shields.io/github/actions/workflow/status/hdwallet-io/bip38.js/tests.yml
+   :target: https://github.com/hdwallet-io/bip38.js/actions/workflows/tests.yml
 
 .. |NPM Version| image:: https://img.shields.io/npm/v/@hdwallet/bip38
    :target: https://www.npmjs.com/package/@hdwallet/bip38
@@ -33,7 +33,7 @@ The easiest way to install ``@hdwallet/bip38`` is via npm:
 
     npm install @hdwallet/bip38
 
-For the versions available, see the `tags on this repository <https://github.com/hdwallet-io/hdwallet.js/tags>`_; ``@hdwallet/bip38`` is released with ``@hdwallet/core`` under the same version.
+For the versions available, see the `tags on this repository <https://github.com/hdwallet-io/bip38.js/tags>`_.
 
 Quick Usage
 ===========
@@ -410,7 +410,7 @@ EC multiply:
 
    </details>
 
-More examples, one for each mode, are in `examples <https://github.com/hdwallet-io/hdwallet.js/tree/master/packages/bip38/examples>`_.
+More examples, one for each mode, are in `examples <https://github.com/hdwallet-io/bip38.js/tree/master/examples>`_.
 
 Other cryptocurrencies and networks:
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -450,12 +450,12 @@ The methods are described in :doc:`BIP38 <bip38>`.
 Development
 ===========
 
-This package lives in the `hdwallet.js <https://github.com/hdwallet-io/hdwallet.js>`_ repository, as an npm workspace next to ``@hdwallet/core`` (without depending on it). We welcome pull requests. To get started, just fork the repository, clone it locally, and run from its root:
+We welcome pull requests. To get started, just fork this repository, clone it locally, and run:
 
 .. code-block:: bash
 
     npm ci
-    npm run build:bip38
+    npm run build
 
 Testing
 =======
@@ -464,25 +464,25 @@ You can run the tests with:
 
 .. code-block:: bash
 
-    npm run test:bip38
+    npm run test
 
 To see the coverage:
 
 .. code-block:: bash
 
-    npm run test:coverage --workspace @hdwallet/bip38
+    npm run test:coverage
 
 Contributing
 ============
 
-Feel free to open an `issue <https://github.com/hdwallet-io/hdwallet.js/issues>`_ if you find a problem,
+Feel free to open an `issue <https://github.com/hdwallet-io/bip38.js/issues>`_ if you find a problem,
 or a pull request if you've solved an issue. And also any help in testing, development,
 documentation and other tasks is highly appreciated and useful to the project.
 There are tasks for contributors of all experience levels.
 
-For more information, see the `CONTRIBUTING.md <https://github.com/hdwallet-io/hdwallet.js/blob/master/CONTRIBUTING.md>`_ file.
+For more information, see the `CONTRIBUTING.md <https://github.com/hdwallet-io/bip38.js/blob/master/CONTRIBUTING.md>`_ file.
 
 License
 =======
 
-Distributed under the `MIT <https://github.com/hdwallet-io/hdwallet.js/blob/master/packages/bip38/LICENSE>`_ license. See ``LICENSE`` for more information.
+Distributed under the `MIT <https://github.com/hdwallet-io/bip38.js/blob/master/LICENSE>`_ license. See ``LICENSE`` for more information.

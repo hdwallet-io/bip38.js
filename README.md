@@ -1,8 +1,6 @@
 # Bitcoin Improvement Proposal - 0038 / BIP38
 
-> This library is still under development and not ready for production use.
-
-[![Build Status](https://img.shields.io/github/actions/workflow/status/hdwallet-io/hdwallet.js/tests.yml)](https://github.com/hdwallet-io/hdwallet.js/actions/workflows/tests.yml)
+[![Build Status](https://img.shields.io/github/actions/workflow/status/hdwallet-io/bip38.js/tests.yml)](https://github.com/hdwallet-io/bip38.js/actions/workflows/tests.yml)
 [![NPM Version](https://img.shields.io/npm/v/@hdwallet/bip38)](https://www.npmjs.com/package/@hdwallet/bip38)
 [![NPM License](https://img.shields.io/npm/l/%40hdwallet%2Fbip38?color=%23000000)](https://www.npmjs.com/package/@hdwallet/bip38)
 [![NPM Downloads](https://img.shields.io/npm/d18m/%40hdwallet%2Fbip38)](https://www.npmjs.com/package/@hdwallet/bip38)
@@ -385,7 +383,7 @@ BIP38 Decrypted: {
 ```
 </details>
 
-More examples, one for each mode, are in [examples](https://github.com/hdwallet-io/hdwallet.js/tree/master/packages/bip38/examples).
+More examples, one for each mode, are in [examples](https://github.com/hdwallet-io/bip38.js/tree/master/examples).
 
 ##### Other cryptocurrencies and networks:
 
@@ -431,11 +429,11 @@ Errors are subclasses of `BIP38Error`: `PassphraseError` (wrong passphrase, inva
 
 ## Development
 
-This package lives in the [hdwallet.js](https://github.com/hdwallet-io/hdwallet.js) repository, as an npm workspace next to `@hdwallet/core` (without depending on it), and is released with it under the same version (see the [CHANGELOG](https://github.com/hdwallet-io/hdwallet.js/blob/master/CHANGELOG.md)). To get started, just fork the repository, clone it locally, and run from its root:
+We welcome pull requests. To get started, just fork this repository, clone it locally, and run:
 
 ```sh
 npm ci
-npm run build:bip38
+npm run build
 ```
 
 ## Testing
@@ -443,23 +441,23 @@ npm run build:bip38
 You can run the tests with:
 
 ```sh
-npm run test:bip38
+npm run test
 ```
 
 To see the coverage:
 
 ```sh
-npm run test:coverage --workspace @hdwallet/bip38
+npm run test:coverage
 ```
 
 ## Contributing
 
-Feel free to open an [issue](https://github.com/hdwallet-io/hdwallet.js/issues) if you find a problem,
+Feel free to open an [issue](https://github.com/hdwallet-io/bip38.js/issues) if you find a problem,
 or a pull request if you've solved an issue. And also any help in testing, development,
 documentation and other tasks is highly appreciated and useful to the project.
 There are tasks for contributors of all experience levels.
 
-For more information, see the [CONTRIBUTING.md](https://github.com/hdwallet-io/hdwallet.js/blob/master/CONTRIBUTING.md) file.
+For more information, see the [CONTRIBUTING.md](https://github.com/hdwallet-io/bip38.js/blob/master/CONTRIBUTING.md) file.
 
 ## Supported Cryptocurrencies
 
@@ -499,4 +497,4 @@ If you find this project valuable, you can support by donating to one of the add
 
 ## License
 
-Distributed under the [MIT](https://github.com/hdwallet-io/hdwallet.js/blob/master/packages/bip38/LICENSE) license. See ``LICENSE`` for more information.
+Distributed under the [MIT](https://github.com/hdwallet-io/bip38.js/blob/master/LICENSE) license. See ``LICENSE`` for more information.

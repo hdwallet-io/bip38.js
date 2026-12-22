@@ -1,0 +1,29 @@
+# Changelog
+
+## [Unreleased](https://github.com/hdwallet-io/bip38.js/tree/master)
+
+**Enhancements:**
+
+- Change: move `@hdwallet/bip38` from the [hdwallet.js](https://github.com/hdwallet-io/hdwallet.js) repository into its own repository, with its own version, tests, releases and documentation; its history is kept. [@meherett](https://github.com/meherett)
+- Drop: the "still under development and not ready for production use" note from the README, as 1.0.0 is stable. [@meherett](https://github.com/meherett)
+
+## [1.0.0](https://github.com/hdwallet-io/hdwallet.js/tree/1.0.0) (2026-12-22)
+
+Released from the hdwallet.js repository, with `@hdwallet/core` 1.0.0 under the same version.
+
+**Enhancements:**
+
+- Update: first stable release, with no changes to the package since 1.0.0-beta.14. [@meherett](https://github.com/meherett)
+
+## [1.0.0-beta.14](https://github.com/hdwallet-io/hdwallet.js/tree/1.0.0-beta.14) (2026-12-14)
+
+Released from the hdwallet.js repository, with `@hdwallet/core` 1.0.0-beta.14 under the same version.
+
+**New Additions:**
+
+- Add: `@hdwallet/bip38` package, a TypeScript port of python-bip38. [@meherett](https://github.com/meherett)
+  - BIP38 encrypt & decrypt of Wallet Import Format (WIF) keys, without EC multiply
+  - EC multiply, with intermediate codes (with or without lot & sequence), new encrypted WIFs & confirmation codes
+  - Every cryptocurrency of `@hdwallet/core` that supports BIP38, on each of its networks
+  - Async methods that keep browsers responsive, with progress callbacks, and blocking `*Sync` variants
+  - Tests with the python-bip38 v1.5.1 vectors, including Bismuth, and examples of each mode

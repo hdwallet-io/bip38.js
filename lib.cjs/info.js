@@ -9,9 +9,9 @@ exports.__author__ = 'Meheret Tesfaye Batu';
 exports.__email__ = 'meherett.batu@gmail.com';
 exports.__description__ = 'BIP38 passphrase-protected private keys for Bitcoin and 150+ cryptocurrencies, with TypeScript.';
 exports.__url__ = 'https://hdwallet.io';
-exports.__source__ = 'https://github.com/hdwallet-io/hdwallet.js/tree/master/packages/bip38';
-exports.__changelog__ = 'https://github.com/hdwallet-io/hdwallet.js/blob/master/CHANGELOG.md';
-exports.__tracker__ = 'https://github.com/hdwallet-io/hdwallet.js/issues';
+exports.__source__ = 'https://github.com/hdwallet-io/bip38.js';
+exports.__changelog__ = 'https://github.com/hdwallet-io/bip38.js/blob/master/CHANGELOG.md';
+exports.__tracker__ = 'https://github.com/hdwallet-io/bip38.js/issues';
 exports.__keywords__ = [
     'bip38', 'bitcoin', 'private-key', 'hdwallet', 'encrypt', 'decrypt', 'passphrase', 'wif', 'security'
 ];

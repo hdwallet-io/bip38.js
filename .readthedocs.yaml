@@ -1,5 +1,5 @@
-# .readthedocs.yaml of @hdwallet/bip38, built from the hdwallet.js repository.
-# On Read the Docs, set this project's "Build configuration file" to packages/bip38/.readthedocs.yaml
+# .readthedocs.yaml of bip38.js (@hdwallet/bip38)
+# Read the Docs configuration file, see https://docs.readthedocs.io/en/stable/config-file/v2.html
 
 version: 2
 
@@ -10,14 +10,14 @@ build:
     nodejs: "22"
   jobs:
     pre_install:
-      # TypeDoc and the core sources (lib.esm) come from the repository root
+      # TypeDoc reads the TypeScript sources for sphinx-js
       - npm ci --include=dev
 
 python:
   install:
-    - requirements: packages/bip38/docs/requirements.txt
+    - requirements: docs/requirements.txt
 
 sphinx:
   builder: html
-  configuration: packages/bip38/docs/conf.py
+  configuration: docs/conf.py
   fail_on_warning: false

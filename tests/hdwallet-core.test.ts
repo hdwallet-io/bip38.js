@@ -3,9 +3,9 @@
 import { CryptocurrencyError } from '../src/exceptions';
 import { BIP38 } from '../src';
 import { CRYPTOCURRENCIES } from '../src/cryptocurrencies';
-// The cryptocurrency classes of @hdwallet/core, from the repository root
-import { CRYPTOCURRENCIES as CORE_CRYPTOCURRENCIES } from '../../../src/cryptocurrencies';
-import { Bitcoin, Ethereum, Litecoin, Ripple } from '../../../src/cryptocurrencies';
+// The cryptocurrency classes of @hdwallet/core (a development dependency)
+import { CRYPTOCURRENCIES as CORE_CRYPTOCURRENCIES } from '@hdwallet/core/cryptocurrencies';
+import { Bitcoin, Ethereum, Litecoin, Ripple } from '@hdwallet/core/cryptocurrencies';
 
 const WIF = '5KN7MzqK5wt2TP1fQCYyHBtDrXdJuXbUzm4A9rKAteGu3Qi5CVR';
 const PASSPHRASE = 'TestingOneTwoThree';

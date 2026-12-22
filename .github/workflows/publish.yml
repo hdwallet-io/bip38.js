@@ -1,0 +1,85 @@
+# This workflow publishes tagged bip38.js releases (@hdwallet/bip38) to npm and GitHub, after all tests (tests.yml) pass.
+
+name: Publish
+
+on:
+  push:
+    tags:
+      - '[0-9]+.[0-9]+.[0-9]+'
+      - '[0-9]+.[0-9]+.[0-9]+-alpha.[0-9]+'
+      - '[0-9]+.[0-9]+.[0-9]+-beta.[0-9]+'
+      - '[0-9]+.[0-9]+.[0-9]+-rc.[0-9]+'
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    uses: ./.github/workflows/tests.yml
+    secrets: inherit
+
+  publish:
+    needs: tests
+    runs-on: ubuntu-latest
+    environment:
+      name: npm
+      url: https://www.npmjs.com/package/@hdwallet/bip38
+    permissions:
+      id-token: write
+      contents: write
+    steps:
+    - uses: actions/checkout@v5
+    - name: Set up Node.js 24
+      uses: actions/setup-node@v5
+      with:
+        node-version: '24'
+        registry-url: 'https://registry.npmjs.org'
+        cache: npm
+    - name: Update npm
+      # npm Trusted Publishing needs npm 11.5.1 or newer
+      run: npm install -g npm@11
+    - name: Check Tag Matches Version
+      # The tag must be the version in package.json and src/info.ts
+      run: |
+        package_version="$(node -p "require('./package.json').version")"
+        info_version="$(sed -nE "s/^export const __version__: string = '(.+)';/\1/p" src/info.ts)"
+        if [ "${package_version}" != "${GITHUB_REF_NAME}" ] || [ "${info_version}" != "${GITHUB_REF_NAME}" ]; then
+          echo "Tag ${GITHUB_REF_NAME} does not match package.json (${package_version}) and src/info.ts (${info_version})"
+          exit 1
+        fi
+    - name: Build Package
+      run: |
+        npm ci
+        npm run build
+        npm pack
+    - name: Extract Release Notes from CHANGELOG
+      run: |
+        awk -v tag="## [${GITHUB_REF_NAME}]" '
+          index($0, "## [") == 1 { if (found) exit; found = (index($0, tag) == 1); next }
+          found
+        ' CHANGELOG.md | sed -E '/^\[Full Changelog\]/d; s/^\*\*(.+):\*\*$/### \1/' \
+          | sed -E 's/\[@([A-Za-z0-9_-]+)\]\(https:\/\/github\.com\/[A-Za-z0-9_-]+\/?\)/@\1/g' > release-notes.md
+        # GitHub links @username in release notes by itself, so the CHANGELOG links become plain mentions
+        test -s release-notes.md || {
+          echo "No CHANGELOG.md entry found for ${GITHUB_REF_NAME}"; exit 1;
+        }
+    - name: Publish to npm
+      # Trusted Publishing authenticates with the GitHub OIDC token and adds provenance, no npm token is needed.
+      # A version already on npm (e.g. published by hand) is skipped, so a re-run does not fail.
+      run: |
+        if npm view "@hdwallet/bip38@${GITHUB_REF_NAME}" version > /dev/null 2>&1; then
+          echo "@hdwallet/bip38@${GITHUB_REF_NAME} is already on npm, skipped"
+        else
+          npm publish --provenance --access public --tag latest
+        fi
+    - name: Create GitHub Release
+      run: |
+        # Pre-releases are marked as such, so they never become the "Latest" release
+        prerelease=""
+        if echo "${GITHUB_REF_NAME}" | grep -q -- '-'; then prerelease="--prerelease"; fi
+        gh release create "${GITHUB_REF_NAME}" "hdwallet-bip38-${GITHUB_REF_NAME}.tgz" \
+          --title "bip38.js ${GITHUB_REF_NAME}" \
+          --notes-file release-notes.md \
+          --verify-tag ${prerelease}
+      env:
+        GH_TOKEN: ${{ github.token }}

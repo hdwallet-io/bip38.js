@@ -1,8 +1,21 @@
 {
-  "extends": "../../tsconfig.base.json",
   "compilerOptions": {
-    "rootDir": "./src",
-    "importHelpers": false
+    "strict": true,
+    "declaration": true,
+    "declarationMap": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "forceConsistentCasingInFileNames": true,
+    "lib": [
+      "es2020",
+      "es5"
+    ],
+    "resolveJsonModule": true,
+    "importHelpers": false,
+    "sourceMap": true,
+    "target": "es2022",
+    "moduleResolution": "Node",
+    "rootDir": "./src"
   },
   "include": [
     "src/**/*.ts"

@@ -1,10 +1,25 @@
 {
-  "extends": "../../tsconfig.common.json",
+  "extends": "./tsconfig.base.json",
   "compilerOptions": {
-    "noEmit": true
+    "target": "ES2020",
+    "lib": ["ES2020"],
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "esModuleInterop": true,
+    "rootDir": ".",
+    "noEmit": true,
+    "baseUrl": ".",
+    "paths": {
+      "@hdwallet/core/cryptocurrencies": ["node_modules/@hdwallet/core/lib.cjs/cryptocurrencies/index.d.ts"]
+    }
   },
   "include": [
     "tests/**/*.ts",
     "examples/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "lib.cjs",
+    "lib.esm"
   ]
 }
