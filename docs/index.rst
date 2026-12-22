@@ -451,7 +451,7 @@ EC multiply:
 
    </details>
 
-More examples, one for each mode, are in `examples <https://github.com/hdwallet-io/bip38.js/tree/master/examples>`_.
+Explore more `Examples <https://github.com/hdwallet-io/bip38.js/tree/master/examples>`_
 
 Development
 ===========
