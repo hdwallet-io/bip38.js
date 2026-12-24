@@ -27,11 +27,12 @@ Bitcoin Improvement Proposal - 0038 / BIP38
 
 A TypeScript library for the implementation of Bitcoin Improvement Proposal - 0038 / (BIP38) protocol.
 This library supports both `No EC-multiply <https://github.com/bitcoin/bips/blob/master/bip-0038.mediawiki#encryption-when-ec-multiply-flag-is-not-used>`_ and `EC-multiply <https://github.com/bitcoin/bips/blob/master/bip-0038.mediawiki#encryption-when-ec-multiply-mode-is-used>`_ modes and is compatible with over 150+ cryptocurrencies.
-It's specifically tailored for Pay-to-PubKey-Hash (P2PKH) address types. For more info see the `Passphrase-protected private key - BIP38 <https://en.bitcoin.it/wiki/BIP_0038>`_ spec.
+It's specifically tailored for Pay-to-PubKey-Hash (P2PKH) address types.
 
 .. epigraph::
 
-    For Python support, explore `python-bip38 <https://github.com/hdwallet-io/python-bip38>`_, the original implementation of this library.
+    For more info see the `Passphrase-protected private key - BIP38 <https://en.bitcoin.it/wiki/BIP_0038>`_ spec
+    and for Python support, explore `python-bip38 <https://github.com/hdwallet-io/python-bip38>`_, the original implementation of this library.
 
 Installing BIP38
 ================
