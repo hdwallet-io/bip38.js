@@ -503,7 +503,7 @@ export class Dogecoin extends ICryptocurrency {
 
   static NETWORKS = {
     mainnet: {
-      wifPrefix: 0xf1,
+      wifPrefix: 0x9e,
       addressPrefix: 0x1e
     },
     testnet: {
@@ -1007,7 +1007,7 @@ export class Namecoin extends ICryptocurrency {
 
   static NETWORKS = {
     mainnet: {
-      wifPrefix: 0x80,
+      wifPrefix: 0xb4,
       addressPrefix: 0x34
     }
   };
