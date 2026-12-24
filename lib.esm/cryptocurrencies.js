@@ -396,7 +396,7 @@ export class Divi extends ICryptocurrency {
 export class Dogecoin extends ICryptocurrency {
     static NETWORKS = {
         mainnet: {
-            wifPrefix: 0xf1,
+            wifPrefix: 0x9e,
             addressPrefix: 0x1e
         },
         testnet: {
@@ -804,7 +804,7 @@ export class Myriadcoin extends ICryptocurrency {
 export class Namecoin extends ICryptocurrency {
     static NETWORKS = {
         mainnet: {
-            wifPrefix: 0x80,
+            wifPrefix: 0xb4,
             addressPrefix: 0x34
         }
     };
@@ -1195,7 +1195,6 @@ export class TOACoin extends ICryptocurrency {
     };
 }
 export class Triangles extends ICryptocurrency {
-    // Cryptographic Triangles, prefixes of github.com/SamiAhmed7777/triangles_v5 (src/base58.h)
     static NETWORKS = {
         mainnet: {
             wifPrefix: 0xc1,

@@ -7,7 +7,7 @@ const __$G = (typeof globalThis !== 'undefined' ? globalThis: typeof window !== 
 
     // SPDX-License-Identifier: MIT
     const __name__ = 'bip38';
-    const __version__ = '1.1.0';
+    const __version__ = '1.1.1';
     const __license__ = 'MIT';
     const __author__ = 'Meheret Tesfaye Batu';
     const __email__ = 'meherett.batu@gmail.com';
@@ -507,7 +507,7 @@ const __$G = (typeof globalThis !== 'undefined' ? globalThis: typeof window !== 
     class Dogecoin extends ICryptocurrency {
         static NETWORKS = {
             mainnet: {
-                wifPrefix: 0xf1,
+                wifPrefix: 0x9e,
                 addressPrefix: 0x1e
             },
             testnet: {
@@ -915,7 +915,7 @@ const __$G = (typeof globalThis !== 'undefined' ? globalThis: typeof window !== 
     class Namecoin extends ICryptocurrency {
         static NETWORKS = {
             mainnet: {
-                wifPrefix: 0x80,
+                wifPrefix: 0xb4,
                 addressPrefix: 0x34
             }
         };
@@ -1306,7 +1306,6 @@ const __$G = (typeof globalThis !== 'undefined' ? globalThis: typeof window !== 
         };
     }
     class Triangles extends ICryptocurrency {
-        // Cryptographic Triangles, prefixes of github.com/SamiAhmed7777/triangles_v5 (src/base58.h)
         static NETWORKS = {
             mainnet: {
                 wifPrefix: 0xc1,
